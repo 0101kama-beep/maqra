@@ -1,24 +1,59 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import * as SplashScreen from 'expo-splash-screen';
+import { Theme } from '../lib/theme';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+// Prevent the splash screen from auto-hiding before asset loading is complete.
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    // Hide splash screen immediately since we do not have assets to load.
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    <SafeAreaProvider>
+      <StatusBar style="dark" backgroundColor={Theme.colors.background} />
+      <Stack
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: Theme.colors.background,
+          },
+          headerShadowVisible: false,
+          headerTintColor: Theme.colors.primary,
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            color: Theme.colors.text,
+          },
+          contentStyle: {
+            backgroundColor: Theme.colors.background,
+          },
+        }}
+      >
+        <Stack.Screen
+          name="index"
+          options={{
+            title: 'Maqra Dashboard',
+          }}
+        />
+        <Stack.Screen
+          name="details"
+          options={{
+            title: 'Book Details',
+            headerBackTitle: 'Back',
+          }}
+        />
+        <Stack.Screen
+          name="profile"
+          options={{
+            title: 'Reader Profile',
+            headerBackTitle: 'Back',
+          }}
+        />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </SafeAreaProvider>
   );
 }

@@ -1,5 +1,13 @@
 {
   "enabledPlugins": {
     "expo@claude-plugins-official": true
+  },
+  "mcpServers": {
+    "jira-mcp-server": {
+      "command": "node",
+      "args": [
+        "C:/Users/user/Desktop/maqra/jira-mcp-server/index.js"
+      ]
+    }
   }
 }
